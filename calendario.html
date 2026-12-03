@@ -26,8 +26,8 @@ a{color:#B8322A}a:hover{color:#8E241E}
 .k-cumple i{background:#C98A12}.k-prof i{background:#1D5F8C}.k-fecha i{background:#6B4FA0}.k-evento i{background:#0F6B4F}.k-partido i{background:#4A4740}.k-camp i{background:#A3366B}
 .mtog{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.mbtn{display:none}
 @media (max-width:760px){.side{flex-basis:100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px!important;gap:8px!important;position:sticky;top:0;z-index:5;min-width:0;max-width:100%;box-sizing:border-box}.side .sub{display:none}.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3E342D;color:#EFE4CF;font:600 14px Inter,sans-serif;cursor:pointer}.side .nav{display:none!important;flex-basis:100%;padding:4px 0 6px}.mtog:checked~.nav{display:flex!important}.mtog:focus-visible+.mbtn{outline:2px solid #EFE4CF}.mainc{padding:20px 16px 80px!important;gap:16px!important}.mainc h1{font-size:26px!important}.card{padding:16px!important}}
-.agenda{display:none;flex-direction:column;background:#FFFFFF;border:1px solid #E3D8C4;border-radius:12px;padding:4px 16px;flex:1 1 100%}.ag{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EFE6D6}.ag:last-child{border-bottom:0}.agd{width:56px;flex:none;font:600 15px Oswald,sans-serif}.ag.hoy .agd{color:#B8322A}.age{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
-@media (max-width:760px){.mes{display:none!important}.agenda{display:flex}}
+.agenda{display:none;flex-direction:column;background:#FFFFFF;border:1px solid #E3D8C4;border-radius:12px;padding:4px 16px;flex:1 1 100%}.ag{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EFE6D6}.ag:last-child{border-bottom:0}.agd{width:72px;flex:none;font:600 15px Oswald,sans-serif}.ag.hoy .agd{color:#B8322A}.age{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+@media (max-width:760px){.mes{overflow:visible!important;flex-basis:100%!important}.mes>div{min-width:0!important}.wk{padding:8px 0!important;text-align:center;font-size:11px!important}.cell{min-height:58px!important;padding:6px 2px!important;display:grid!important;grid-template-columns:repeat(3,6px);justify-content:center;align-content:start;gap:4px 3px!important}.num{grid-column:1/-1;justify-self:center;width:28px!important;height:28px!important}.cell .ev{width:6px;height:6px;padding:0!important;font-size:0!important;background:none!important;overflow:hidden;gap:0!important}.cell .ev i{width:6px!important;height:6px!important}.cell.today{box-shadow:none!important}.agenda{display:flex}}
 </style>
 
 </head>
@@ -85,13 +85,13 @@ a{color:#B8322A}a:hover{color:#8E241E}
 <section class="mes" aria-label="Mes" style="flex: 999 1 560px; min-width: 0; overflow-x: auto">
 <div style="min-width: 640px; border: 1px solid #E3D8C4; border-radius: 12px; overflow: hidden; background: #E3D8C4">
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: #E3D8C4">
-<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Lun</div>
-<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Mar</div>
-<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Mié</div>
-<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Jue</div>
-<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Vie</div>
-<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Sáb</div>
-<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Dom</div>
+<div class="wk" style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Lun</div>
+<div class="wk" style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Mar</div>
+<div class="wk" style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Mié</div>
+<div class="wk" style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Jue</div>
+<div class="wk" style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Vie</div>
+<div class="wk" style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Sáb</div>
+<div class="wk" style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Dom</div>
 <div class="cell out"><span class="num">30</span></div>
 <div class="cell"><span class="num">1</span></div>
 <div class="cell today"><span class="num">2</span><div class="ev k-cumple" title="3 cumpleaños"><i></i>3 cumpleaños</div></div>
@@ -131,7 +131,26 @@ a{color:#B8322A}a:hover{color:#8E241E}
 </div>
 </section>
 
-<section class="agenda" aria-label="Agenda del mes"><div class="ag hoy"><div class="agd">Mié 2<br><span style="font:500 11px Inter,sans-serif;color:#B8322A">HOY</span></div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>3 cumpleaños</div></div></div><div class="ag"><div class="agd">Jue 3</div><div class="age"><div class="ev k-prof" style="white-space:normal"><i></i>Día del Médico · 11</div></div></div><div class="ag"><div class="agd">Vie 4</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Lucas F.</div><div class="ev k-camp" style="white-space:normal"><i></i>Clientes en riesgo</div></div></div><div class="ag"><div class="agd">Sáb 5</div><div class="age"><div class="ev k-evento" style="white-space:normal"><i></i>Noche de jazz · 24</div></div></div><div class="ag"><div class="agd">Dom 6</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>2 cumpleaños</div></div></div><div class="ag"><div class="agd">Mar 8</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Feriado</div></div></div><div class="ag"><div class="agd">Mié 9</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Ana P.</div></div></div><div class="ag"><div class="agd">Sáb 12</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Sofía R.</div></div></div><div class="ag"><div class="agd">Jue 17</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Tomás B.</div></div></div><div class="ag"><div class="agd">Vie 18</div><div class="age"><div class="ev k-camp" style="white-space:normal"><i></i>Promo fin de año</div></div></div><div class="ag"><div class="agd">Sáb 19</div><div class="age"><div class="ev k-evento" style="white-space:normal"><i></i>Fiesta de fin de año</div><div class="ev k-cumple" style="white-space:normal"><i></i>4 cumpleaños</div></div></div><div class="ag"><div class="agd">Mié 23</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Julieta M.</div></div></div><div class="ag"><div class="agd">Jue 24</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Nochebuena</div></div></div><div class="ag"><div class="agd">Vie 25</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Navidad</div></div></div><div class="ag"><div class="agd">Lun 28</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Marcos D.</div></div></div><div class="ag"><div class="agd">Mié 30</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>2 cumpleaños</div></div></div><div class="ag"><div class="agd">Jue 31</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Fin de año</div></div></div></section>
+<section class="agenda" aria-label="Agenda del mes">
+<h2 style="margin: 12px 0 4px; font: 600 18px Oswald, sans-serif">Eventos del mes</h2>
+<div class="ag hoy"><div class="agd">Mié 2 · hoy</div><div class="age"><div class="ev k-cumple" title="3 cumpleaños" style="white-space: normal"><i></i>3 cumpleaños</div></div></div>
+<div class="ag"><div class="agd">Jue 3</div><div class="age"><div class="ev k-prof" title="Día del Médico · 11" style="white-space: normal"><i></i>Día del Médico · 11</div></div></div>
+<div class="ag"><div class="agd">Vie 4</div><div class="age"><div class="ev k-cumple" title="Lucas F." style="white-space: normal"><i></i>Lucas F.</div><div class="ev k-camp" title="Clientes en riesgo" style="white-space: normal"><i></i>Clientes en riesgo</div></div></div>
+<div class="ag"><div class="agd">Sáb 5</div><div class="age"><div class="ev k-evento" title="Noche de jazz · 24" style="white-space: normal"><i></i>Noche de jazz · 24</div></div></div>
+<div class="ag"><div class="agd">Dom 6</div><div class="age"><div class="ev k-cumple" title="2 cumpleaños" style="white-space: normal"><i></i>2 cumpleaños</div></div></div>
+<div class="ag"><div class="agd">Mar 8</div><div class="age"><div class="ev k-fecha" title="Feriado" style="white-space: normal"><i></i>Feriado</div></div></div>
+<div class="ag"><div class="agd">Mié 9</div><div class="age"><div class="ev k-cumple" title="Ana P." style="white-space: normal"><i></i>Ana P.</div></div></div>
+<div class="ag"><div class="agd">Sáb 12</div><div class="age"><div class="ev k-cumple" title="Sofía R." style="white-space: normal"><i></i>Sofía R.</div></div></div>
+<div class="ag"><div class="agd">Jue 17</div><div class="age"><div class="ev k-cumple" title="Tomás B." style="white-space: normal"><i></i>Tomás B.</div></div></div>
+<div class="ag"><div class="agd">Vie 18</div><div class="age"><div class="ev k-camp" title="Promo fin de año" style="white-space: normal"><i></i>Promo fin de año</div></div></div>
+<div class="ag"><div class="agd">Sáb 19</div><div class="age"><div class="ev k-evento" title="Fiesta de fin de año" style="white-space: normal"><i></i>Fiesta de fin de año</div><div class="ev k-cumple" title="4 cumpleaños" style="white-space: normal"><i></i>4 cumpleaños</div></div></div>
+<div class="ag"><div class="agd">Mié 23</div><div class="age"><div class="ev k-cumple" title="Julieta M." style="white-space: normal"><i></i>Julieta M.</div></div></div>
+<div class="ag"><div class="agd">Jue 24</div><div class="age"><div class="ev k-fecha" title="Nochebuena" style="white-space: normal"><i></i>Nochebuena</div></div></div>
+<div class="ag"><div class="agd">Vie 25</div><div class="age"><div class="ev k-fecha" title="Navidad" style="white-space: normal"><i></i>Navidad</div></div></div>
+<div class="ag"><div class="agd">Lun 28</div><div class="age"><div class="ev k-cumple" title="Marcos D." style="white-space: normal"><i></i>Marcos D.</div></div></div>
+<div class="ag"><div class="agd">Mié 30</div><div class="age"><div class="ev k-cumple" title="2 cumpleaños" style="white-space: normal"><i></i>2 cumpleaños</div></div></div>
+<div class="ag"><div class="agd">Jue 31</div><div class="age"><div class="ev k-fecha" title="Fin de año" style="white-space: normal"><i></i>Fin de año</div></div></div>
+</section>
 <aside aria-label="Detalle del día" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <section style="background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 20px 22px">
 <div style="font-size: 13px; color: #6E6257">Hoy</div>
