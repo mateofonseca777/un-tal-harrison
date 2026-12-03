@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajustes · Panel Harrison Club</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Yellowtail&amp;display=swap">
+<style>
+body{margin:0;background:#F4EDE1}
+a{color:#B8322A}a:hover{color:#8E241E}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:#D9CDB6;text-decoration:none;font-size:14px;font-weight:500}
+.nav a:hover{background:#2E2621;color:#FFFFFF}
+.nav a.on{background:#B8322A;color:#FFFFFF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #D8CCB6;background:#FFFFFF;color:#221C18;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.wa{background:#0F6B4F;border-color:#0F6B4F;color:#FFFFFF}
+.btn.dark{background:#221C18;border-color:#221C18;color:#FFFFFF}
+.btn.red{background:#B8322A;border-color:#B8322A;color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E3D8C4;border-radius:12px;padding:20px 22px;box-sizing:border-box;min-width:0}
+.h2{margin:0;font:600 18px Oswald,sans-serif}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6E6257}
+.q{font-size:13px;color:#6E6257}
+.mod{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:#7A4E00;background:#FBEFD3;border:1px solid #EED7A0;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-act{background:#E7F2EC;color:#0F6B4F}.p-hab{background:#EFE6D6;color:#5A4E43}.p-risk{background:#FBE7E5;color:#A3261F}.p-new{background:#E6EEF6;color:#1F4F7A}.p-vip{background:#221C18;color:#EFE4CF}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-size:12px;color:#6E6257;font-weight:600;padding:10px 12px;border-bottom:1px solid #E3D8C4;background:#FBF7F0}.tbl td{padding:10px 12px;border-bottom:1px solid #EFE6D6;vertical-align:middle}
+.in{min-height:44px;border:1px solid #D8CCB6;border-radius:8px;padding:0 12px;font:14px Inter,sans-serif;background:#FFFFFF;color:#221C18;box-sizing:border-box}
+.tab{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D8CCB6;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#221C18;cursor:pointer}.tab.on{background:#221C18;border-color:#221C18;color:#FFFFFF}
+.mtog{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.mbtn{display:none}
+@media (max-width:760px){.side{flex-basis:100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px!important;gap:8px!important;position:sticky;top:0;z-index:5;min-width:0;max-width:100%;box-sizing:border-box}.side .sub{display:none}.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3E342D;color:#EFE4CF;font:600 14px Inter,sans-serif;cursor:pointer}.side .nav{display:none!important;flex-basis:100%;padding:4px 0 6px}.mtog:checked~.nav{display:flex!important}.mtog:focus-visible+.mbtn{outline:2px solid #EFE4CF}.mainc{padding:20px 16px 80px!important;gap:16px!important}.mainc h1{font-size:26px!important}.card{padding:16px!important}}
+</style>
+
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#221C18;color:#EFE4CF;font:600 13px Inter,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">Todas las pantallas</a>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Inter, sans-serif; color: #221C18">
+<aside class="side" style="flex: 1 1 220px; box-sizing: border-box; padding: 24px 16px; background: #1F1A16; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 8px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #2A221D; border: 2px solid #B8322A; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
+<span style="font: 400 10px Yellowtail, cursive; color: #EFE4CF">Un tal</span>
+<span style="font: 400 15px Yellowtail, cursive; color: #EFE4CF">Harrison</span>
+<span style="font-size: 8px; color: #D9443A">&#9733;</span>
+</div>
+<div>
+<div style="font: 400 22px Yellowtail, cursive; color: #EFE4CF">Un tal Harrison</div>
+<div class="sub" style="font-size: 12px; color: #B3A491; letter-spacing: 0.04em">BODEGÓN · PANEL DE DUEÑOS</div>
+</div>
+</div>
+<input type="checkbox" id="mtog" class="mtog" aria-label="Abrir el menú de secciones"><label for="mtog" class="mbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</label>
+<nav class="nav" aria-label="Secciones" style="display: flex; flex-direction: column; gap: 2px">
+<a href="panel.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+<a href="calendario.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendario</a>
+<a href="clientes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"></path></svg>Clientes</a>
+<a href="campanas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l16-7v16L3 13zM7 13v6h4v-5"></path></svg>Campañas</a>
+<a href="carta.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"></path></svg>Carta y beneficios</a>
+<a href="metricas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Métricas</a>
+<a class="on" href="ajustes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Ajustes</a>
+</nav>
+</aside>
+<main class="mainc" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 20px; max-width: 1220px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<div class="q">Configuración del sistema</div>
+<h1 style="margin: 4px 0 0; font: 600 32px Oswald, sans-serif">Ajustes</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #B8322A; background: #FBEFD3; border-radius: 999px; padding: 6px 12px">Datos de ejemplo</span>
+
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 1 1 380px">
+<h2 class="h2">Módulos</h2>
+<p class="q" style="margin: 4px 0 4px">Prendé o apagá partes del sistema.</p>
+<label style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFE6D6; cursor: pointer"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #B8322A; flex: none"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">Fidelización con QR de ronda <span class="mod">Módulo</span></span><span class="q">Sellos, cócteles de regalo y app del mozo</span></span></label>
+<label style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFE6D6; cursor: pointer"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #B8322A; flex: none"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">Carta digital </span><span class="q">Carta pública por QR, editable desde el panel</span></span></label>
+<label style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFE6D6; cursor: pointer"><input type="checkbox"  style="width: 20px; height: 20px; accent-color: #B8322A; flex: none"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">Traé un amigo </span><span class="q">Link personal de referidos</span></span></label>
+<label style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFE6D6; cursor: pointer"><input type="checkbox"  style="width: 20px; height: 20px; accent-color: #B8322A; flex: none"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">Saludos automáticos por WhatsApp </span><span class="q">Requiere la API oficial de WhatsApp · etapa futura</span></span></label>
+</section>
+<section class="card" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><h2 class="h2">Reglas de la fidelización</h2><span class="mod">Módulo</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><label class="q" for="sellos">Sellos por tarjeta</label><div style="display: flex; align-items: center; gap: 8px"><input id="sellos" class="in" value="10" style="width: 100%"><span class="q">el último es el regalo</span></div></div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><label class="q" for="vence">La tarjeta vence a los</label><div style="display: flex; align-items: center; gap: 8px"><input id="vence" class="in" value="60" style="width: 100%"><span class="q">días</span></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><label class="q" for="ronda">El QR de ronda dura</label><div style="display: flex; align-items: center; gap: 8px"><input id="ronda" class="in" value="4" style="width: 100%"><span class="q">minutos</span></div></div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px"><label class="q" for="aviso">Avisar si un cliente recibe más de</label><div style="display: flex; align-items: center; gap: 8px"><input id="aviso" class="in" value="4" style="width: 100%"><span class="q">sellos juntos</span></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="q" for="modo">Modo de ronda por defecto</label><select id="modo" class="in"><option>Uno cada uno</option><option>Todo para uno</option><option>Libre</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="q" for="aplica">La ronda vale para</label><select id="aplica" class="in"><option>[A DEFINIR] Solo cócteles</option><option>Cualquier trago</option></select></div>
+</section>
+</div>
+
+<section class="card" style="padding: 0; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 18px 22px 8px"><div><h2 class="h2">Personal</h2><p class="q" style="margin: 4px 0 0">Los dueños ven toda la base. La barra solo genera rondas y busca clientes por nombre.</p></div><button class="btn red" type="button">Agregar persona</button></div>
+<div style="overflow-x: auto"><table class="tbl" style="min-width: 600px"><thead><tr><th>Nombre</th><th>Puesto</th><th>Permiso</th><th>Este mes</th><th></th></tr></thead><tbody>
+<tr><td style="font-weight: 600">Luca</td><td>Dueño</td><td><span class="pill p-vip">Administrador</span></td><td>—</td><td><button class="btn" type="button" style="min-height: 36px">Editar</button></td></tr>
+<tr><td style="font-weight: 600">Martín</td><td>Dueño</td><td><span class="pill p-vip">Administrador</span></td><td>—</td><td><button class="btn" type="button" style="min-height: 36px">Editar</button></td></tr>
+<tr><td style="font-weight: 600">[Tercer dueño]</td><td>Dueño</td><td><span class="pill p-vip">Administrador</span></td><td>—</td><td><button class="btn" type="button" style="min-height: 36px">Editar</button></td></tr>
+<tr><td style="font-weight: 600">Nico</td><td>Mozo</td><td><span class="pill p-hab">Barra</span></td><td>184 rondas</td><td><button class="btn" type="button" style="min-height: 36px">Editar</button></td></tr>
+<tr><td style="font-weight: 600">Agus</td><td>Barman</td><td><span class="pill p-hab">Barra</span></td><td>231 rondas</td><td><button class="btn" type="button" style="min-height: 36px">Editar</button></td></tr>
+<tr><td style="font-weight: 600">Cami</td><td>Moza</td><td><span class="pill p-hab">Barra</span></td><td>149 rondas</td><td><button class="btn" type="button" style="min-height: 36px">Editar</button></td></tr>
+</tbody></table></div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">Textos de los mensajes</h2>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="q" for="t1">Cumpleaños</label><textarea id="t1" class="in" style="min-height: 64px; padding: 10px 12px; resize: vertical">[A DEFINIR] ¡Feliz cumple, [nombre]! Te esperamos esta semana en Harrison.</textarea></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="q" for="t2">Día de la profesión</label><textarea id="t2" class="in" style="min-height: 64px; padding: 10px 12px; resize: vertical">[A DEFINIR] ¡Feliz día, [nombre]!</textarea></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="q" for="t3">Tarjeta por vencer</label><textarea id="t3" class="in" style="min-height: 64px; padding: 10px 12px; resize: vertical">[A DEFINIR] [nombre], te quedan [días] días y [sellos] sellos para tu cóctel de regalo.</textarea></div>
+</section>
+<section class="card" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">Datos y privacidad</h2>
+<p class="q" style="margin: 0">La base es del bar. Se puede exportar completa cuando quieran.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="btn" type="button">Exportar base completa</button><button class="btn" type="button">Ver política de privacidad</button></div>
+<div style="border-top: 1px solid #EFE6D6; padding-top: 12px; display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 14px">Pedidos de baja</div><div class="q">Cuando un cliente pide borrar sus datos, se borran nombre, teléfono y cumpleaños. Las visitas quedan anónimas para las estadísticas.</div><div style="margin-top: 6px"><button class="btn" type="button">2 pedidos pendientes</button></div></div>
+<div style="border-top: 1px solid #EFE6D6; padding-top: 12px; display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 14px">Fechas y feriados</div><div class="q">Fechas comerciales del calendario, editables.</div><div style="margin-top: 6px"><a class="btn" href="calendario.html">Editar fechas</a></div></div>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

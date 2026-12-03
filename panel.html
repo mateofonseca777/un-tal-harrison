@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · Panel Harrison Club</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Yellowtail&amp;display=swap">
+<style>
+body{margin:0;background:#F4EDE1}
+a{color:#B8322A}a:hover{color:#8E241E}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:#D9CDB6;text-decoration:none;font-size:14px;font-weight:500}
+.nav a:hover{background:#2E2621;color:#FFFFFF}
+.nav a.on{background:#B8322A;color:#FFFFFF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #D8CCB6;background:#FFFFFF;color:#221C18;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.wa{background:#0F6B4F;border-color:#0F6B4F;color:#FFFFFF}
+.btn.dark{background:#221C18;border-color:#221C18;color:#FFFFFF}
+.btn.done{background:#F1F7F4;border-color:#CFE5DA;color:#0F6B4F}
+.mtog{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.mbtn{display:none}
+@media (max-width:760px){.side{flex-basis:100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px!important;gap:8px!important;position:sticky;top:0;z-index:5;min-width:0;max-width:100%;box-sizing:border-box}.side .sub{display:none}.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3E342D;color:#EFE4CF;font:600 14px Inter,sans-serif;cursor:pointer}.side .nav{display:none!important;flex-basis:100%;padding:4px 0 6px}.mtog:checked~.nav{display:flex!important}.mtog:focus-visible+.mbtn{outline:2px solid #EFE4CF}.mainc{padding:20px 16px 80px!important;gap:16px!important}.mainc h1{font-size:26px!important}.card{padding:16px!important}}
+</style>
+
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#221C18;color:#EFE4CF;font:600 13px Inter,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">Todas las pantallas</a>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Inter, sans-serif; color: #221C18">
+<aside class="side" style="flex: 1 1 220px; box-sizing: border-box; padding: 24px 16px; background: #1F1A16; border-right: 1px solid #1F1A16; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 8px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #2A221D; border: 2px solid #B8322A; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
+<span style="font: 400 10px Yellowtail, cursive; color: #EFE4CF">Un tal</span>
+<span style="font: 400 15px Yellowtail, cursive; color: #EFE4CF">Harrison</span>
+<span style="font-size: 8px; color: #D9443A">&#9733;</span>
+</div>
+<div>
+<div style="font: 400 22px Yellowtail, cursive; color: #EFE4CF">Un tal Harrison</div>
+<div class="sub" style="font-size: 12px; color: #B3A491; letter-spacing: 0.04em">BODEGÓN · PANEL DE DUEÑOS</div>
+</div>
+</div>
+<input type="checkbox" id="mtog" class="mtog" aria-label="Abrir el menú de secciones"><label for="mtog" class="mbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</label>
+<nav class="nav" aria-label="Secciones" style="display: flex; flex-direction: column; gap: 2px">
+<a class="on" href="panel.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+<a href="calendario.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendario</a>
+<a href="clientes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"></path></svg>Clientes</a>
+<a href="campanas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l16-7v16L3 13zM7 13v6h4v-5"></path></svg>Campañas</a>
+<a href="carta.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"></path></svg>Carta y beneficios</a>
+<a href="metricas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Métricas</a>
+<a href="ajustes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Ajustes</a>
+</nav>
+</aside>
+<main class="mainc" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1220px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<div style="font-size: 13px; color: #6E6257">Miércoles 2 de diciembre</div>
+<h1 style="margin: 4px 0 0; font: 600 32px Oswald, sans-serif">Inicio</h1>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #B8322A; background: #FBEFD3; border-radius: 999px; padding: 6px 12px">Datos de ejemplo</span>
+</header>
+
+<section aria-label="Resumen" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 18px 20px">
+<div style="font-size: 13px; color: #6E6257">Clientes registrados</div>
+<div style="font: 600 32px Oswald, sans-serif; margin-top: 6px">1.248</div>
+<div style="font-size: 13px; color: #0F6B4F; margin-top: 4px">+36 esta semana</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 18px 20px">
+<div style="font-size: 13px; color: #6E6257">Visitas esta semana</div>
+<div style="font: 600 32px Oswald, sans-serif; margin-top: 6px">412</div>
+<div style="font-size: 13px; color: #0F6B4F; margin-top: 4px">+8 % vs. la semana pasada</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 18px 20px">
+<div style="font-size: 13px; color: #6E6257">Clientes en riesgo</div>
+<div style="font: 600 32px Oswald, sans-serif; margin-top: 6px">58</div>
+<div style="font-size: 13px; color: #B42318; margin-top: 4px">Sin venir hace 31 a 45 días</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 18px 20px">
+<div style="font-size: 13px; color: #6E6257">Cócteles de regalo · diciembre</div>
+<div style="font: 600 32px Oswald, sans-serif; margin-top: 6px">27</div>
+<div style="font-size: 13px; color: #6E6257; margin-top: 4px">De 312 rondas escaneadas</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section style="flex: 3 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 20px 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font: 600 18px Oswald, sans-serif">Hoy y esta semana</h2>
+<a href="calendario.html" style="font-size: 13px; font-weight: 600">Abrir calendario</a>
+</div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6257; margin: 18px 0 6px">Hoy cumplen · 3</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid #EFE6D6">
+<div><div style="font-weight: 600; font-size: 14px">Martina García · cumple 29</div><div style="font-size: 13px; color: #6E6257">Habitual · 14 visitas · Toma Negroni</div></div>
+<button class="btn done" type="button">Saludada por Luca</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid #EFE6D6">
+<div><div style="font-weight: 600; font-size: 14px">Diego Luna · cumple 34</div><div style="font-size: 13px; color: #6E6257">Nuevo · 1 visita · Contador</div></div>
+<button class="btn wa" type="button">Saludar por WhatsApp</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0">
+<div><div style="font-weight: 600; font-size: 14px">Carla Méndez · cumple 41</div><div style="font-size: 13px; color: #B42318">En riesgo · última visita hace 38 días</div></div>
+<button class="btn wa" type="button">Invitarla a festejar</button>
+</div>
+</div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6257; margin: 18px 0 6px">Próximos días</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid #EFE6D6"><span style="width: 52px; font-size: 13px; color: #6E6257">Jue 3</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #1D5F8C"></span><span style="flex: 1; font-size: 14px">Día del Médico · 11 clientes</span><button class="btn" type="button">Ver lista</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid #EFE6D6"><span style="width: 52px; font-size: 13px; color: #6E6257">Vie 4</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #A3366B"></span><span style="flex: 1; font-size: 14px">Campaña: mensaje a clientes en riesgo (58)</span><button class="btn" type="button">Revisar</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid #EFE6D6"><span style="width: 52px; font-size: 13px; color: #6E6257">Sáb 5</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #0F6B4F"></span><span style="flex: 1; font-size: 14px">Noche de jazz · 24 anotados</span><button class="btn" type="button">Ver lista</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0"><span style="width: 52px; font-size: 13px; color: #6E6257">Dom 6</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C98A12"></span><span style="flex: 1; font-size: 14px">2 cumpleaños</span><button class="btn" type="button">Ver</button></div>
+</div>
+</section>
+
+<div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FBEFD3; border: 1px solid #EED7A0; border-radius: 12px; padding: 20px 22px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #B8322A">Sugerencia</div>
+<p style="margin: 8px 0 16px; font-size: 15px; line-height: 1.5">Mañana es el <strong>Día del Médico</strong> y tenés <strong>11 médicos</strong> registrados. ¿Les mandás un saludo con un beneficio para el fin de semana?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="btn dark" type="button">Preparar mensaje</button><button class="btn" type="button">Ver los 11</button></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 20px 22px">
+<h2 style="margin: 0 0 8px; font: 600 18px Oswald, sans-serif">Alertas</h2>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EFE6D6"><span style="flex: 1; font-size: 14px">2 reseñas negativas sin atender</span><button class="btn" type="button">Ver</button></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EFE6D6"><span style="flex: 1; font-size: 14px">Ronda de 12 sellos a un solo cliente (mozo: Nico)</span><button class="btn" type="button">Revisar</button></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 0"><span style="flex: 1; font-size: 14px">9 clientes pasaron a “en riesgo” esta semana</span><button class="btn" type="button">Ver lista</button></div>
+</section>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section style="flex: 3 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 20px 22px">
+<h2 style="margin: 0; font: 600 18px Oswald, sans-serif">Visitas por día · esta semana</h2>
+<p style="margin: 4px 0 16px; font-size: 13px; color: #6E6257">El sábado concentra 1 de cada 3 visitas.</p>
+<div role="img" aria-label="Visitas por día: lunes 18, martes 22, miércoles 35, jueves 58, viernes 112, sábado 131, domingo 36" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; align-items: end; height: 190px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #6E6257">18</span><div style="width: 100%; max-width: 48px; height: 19px; background: #E6D3B3; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6E6257">Lun</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #6E6257">22</span><div style="width: 100%; max-width: 48px; height: 24px; background: #E6D3B3; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6E6257">Mar</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #6E6257">35</span><div style="width: 100%; max-width: 48px; height: 37px; background: #E6D3B3; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6E6257">Mié</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #6E6257">58</span><div style="width: 100%; max-width: 48px; height: 62px; background: #E6D3B3; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6E6257">Jue</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #6E6257">112</span><div style="width: 100%; max-width: 48px; height: 120px; background: #E6D3B3; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6E6257">Vie</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #B8322A">131</span><div style="width: 100%; max-width: 48px; height: 140px; background: #B8322A; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; font-weight: 600; color: #221C18">Sáb</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #6E6257">36</span><div style="width: 100%; max-width: 48px; height: 38px; background: #E6D3B3; border-radius: 6px 6px 0 0"></div><span style="font-size: 12px; color: #6E6257">Dom</span></div>
+</div>
+</section>
+
+<section style="flex: 2 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 20px 22px">
+<h2 style="margin: 0; font: 600 18px Oswald, sans-serif">De dónde vienen los registros</h2>
+<p style="margin: 4px 0 16px; font-size: 13px; color: #6E6257">Últimos 30 días · 120 registros nuevos</p>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>QR de las mesas</span><span style="font-weight: 600">64</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 6px"><div style="width: 53%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Carta digital</span><span style="font-weight: 600">38</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 6px"><div style="width: 32%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Referidos</span><span style="font-weight: 600">12</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 6px"><div style="width: 10%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>QR de ronda</span><span style="font-weight: 600">6</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 6px"><div style="width: 5%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

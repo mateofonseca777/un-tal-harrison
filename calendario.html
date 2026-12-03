@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario · Panel Harrison Club</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Yellowtail&amp;display=swap">
+<style>
+body{margin:0;background:#F4EDE1}
+a{color:#B8322A}a:hover{color:#8E241E}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:#D9CDB6;text-decoration:none;font-size:14px;font-weight:500}
+.nav a:hover{background:#2E2621;color:#FFFFFF}
+.nav a.on{background:#B8322A;color:#FFFFFF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #D8CCB6;background:#FFFFFF;color:#221C18;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.wa{background:#0F6B4F;border-color:#0F6B4F;color:#FFFFFF}
+.btn.dark{background:#221C18;border-color:#221C18;color:#FFFFFF}
+.btn.done{background:#F1F7F4;border-color:#CFE5DA;color:#0F6B4F}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #D8CCB6;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#221C18;cursor:pointer}
+.chip i,.ev i{width:9px;height:9px;border-radius:50%;flex:none}
+.cell{min-height:112px;background:#FFFFFF;padding:8px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cell.out{background:#F7F1E6}.cell.out .num{color:#A0937F}
+.num{font-size:13px;font-weight:600;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cell.today .num{background:#B8322A;color:#FFFFFF}.cell.today{box-shadow:inset 0 0 0 2px #B8322A}
+.ev{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.3;padding:3px 6px;border-radius:6px;background:#F4EDE1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.k-cumple i{background:#C98A12}.k-prof i{background:#1D5F8C}.k-fecha i{background:#6B4FA0}.k-evento i{background:#0F6B4F}.k-partido i{background:#4A4740}.k-camp i{background:#A3366B}
+.mtog{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.mbtn{display:none}
+@media (max-width:760px){.side{flex-basis:100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px!important;gap:8px!important;position:sticky;top:0;z-index:5;min-width:0;max-width:100%;box-sizing:border-box}.side .sub{display:none}.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3E342D;color:#EFE4CF;font:600 14px Inter,sans-serif;cursor:pointer}.side .nav{display:none!important;flex-basis:100%;padding:4px 0 6px}.mtog:checked~.nav{display:flex!important}.mtog:focus-visible+.mbtn{outline:2px solid #EFE4CF}.mainc{padding:20px 16px 80px!important;gap:16px!important}.mainc h1{font-size:26px!important}.card{padding:16px!important}}
+.agenda{display:none;flex-direction:column;background:#FFFFFF;border:1px solid #E3D8C4;border-radius:12px;padding:4px 16px;flex:1 1 100%}.ag{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EFE6D6}.ag:last-child{border-bottom:0}.agd{width:56px;flex:none;font:600 15px Oswald,sans-serif}.ag.hoy .agd{color:#B8322A}.age{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+@media (max-width:760px){.mes{display:none!important}.agenda{display:flex}}
+</style>
+
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#221C18;color:#EFE4CF;font:600 13px Inter,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">Todas las pantallas</a>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Inter, sans-serif; color: #221C18">
+<aside class="side" style="flex: 1 1 220px; box-sizing: border-box; padding: 24px 16px; background: #1F1A16; border-right: 1px solid #1F1A16; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 8px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #2A221D; border: 2px solid #B8322A; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
+<span style="font: 400 10px Yellowtail, cursive; color: #EFE4CF">Un tal</span>
+<span style="font: 400 15px Yellowtail, cursive; color: #EFE4CF">Harrison</span>
+<span style="font-size: 8px; color: #D9443A">&#9733;</span>
+</div>
+<div>
+<div style="font: 400 22px Yellowtail, cursive; color: #EFE4CF">Un tal Harrison</div>
+<div class="sub" style="font-size: 12px; color: #B3A491; letter-spacing: 0.04em">BODEGÓN · PANEL DE DUEÑOS</div>
+</div>
+</div>
+<input type="checkbox" id="mtog" class="mtog" aria-label="Abrir el menú de secciones"><label for="mtog" class="mbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</label>
+<nav class="nav" aria-label="Secciones" style="display: flex; flex-direction: column; gap: 2px">
+<a href="panel.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+<a class="on" href="calendario.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendario</a>
+<a href="clientes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"></path></svg>Clientes</a>
+<a href="campanas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l16-7v16L3 13zM7 13v6h4v-5"></path></svg>Campañas</a>
+<a href="carta.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"></path></svg>Carta y beneficios</a>
+<a href="metricas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Métricas</a>
+<a href="ajustes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Ajustes</a>
+</nav>
+</aside>
+<main class="mainc" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 20px; max-width: 1220px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<div style="font-size: 13px; color: #6E6257">Calendario</div>
+<h1 style="margin: 4px 0 0; font: 600 32px Oswald, sans-serif">Diciembre 2026</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #B8322A; background: #FBEFD3; border-radius: 999px; padding: 6px 12px">Datos de ejemplo</span>
+<button class="btn" type="button" aria-label="Mes anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button class="btn" type="button">Hoy</button>
+<button class="btn" type="button" aria-label="Mes siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button class="btn dark" type="button">Agregar evento</button>
+</div>
+</header>
+
+<div role="group" aria-label="Capas del calendario" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="chip k-cumple" type="button" aria-pressed="true"><i></i>Cumpleaños</button>
+<button class="chip k-prof" type="button" aria-pressed="true"><i></i>Días de profesión</button>
+<button class="chip k-fecha" type="button" aria-pressed="true"><i></i>Fechas y feriados</button>
+<button class="chip k-evento" type="button" aria-pressed="true"><i></i>Eventos del bar</button>
+<button class="chip k-partido" type="button" aria-pressed="true"><i></i>Partidos</button>
+<button class="chip k-camp" type="button" aria-pressed="true"><i></i>Campañas</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="mes" aria-label="Mes" style="flex: 999 1 560px; min-width: 0; overflow-x: auto">
+<div style="min-width: 640px; border: 1px solid #E3D8C4; border-radius: 12px; overflow: hidden; background: #E3D8C4">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: #E3D8C4">
+<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Lun</div>
+<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Mar</div>
+<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Mié</div>
+<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Jue</div>
+<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Vie</div>
+<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Sáb</div>
+<div style="background: #EFE6D6; padding: 10px 8px; font-size: 12px; font-weight: 600; color: #6E6257">Dom</div>
+<div class="cell out"><span class="num">30</span></div>
+<div class="cell"><span class="num">1</span></div>
+<div class="cell today"><span class="num">2</span><div class="ev k-cumple" title="3 cumpleaños"><i></i>3 cumpleaños</div></div>
+<div class="cell"><span class="num">3</span><div class="ev k-prof" title="Día del Médico · 11"><i></i>Día del Médico · 11</div></div>
+<div class="cell"><span class="num">4</span><div class="ev k-cumple" title="Lucas F."><i></i>Lucas F.</div><div class="ev k-camp" title="Clientes en riesgo"><i></i>Clientes en riesgo</div></div>
+<div class="cell"><span class="num">5</span><div class="ev k-evento" title="Noche de jazz · 24"><i></i>Noche de jazz · 24</div></div>
+<div class="cell"><span class="num">6</span><div class="ev k-cumple" title="2 cumpleaños"><i></i>2 cumpleaños</div></div>
+<div class="cell"><span class="num">7</span></div>
+<div class="cell"><span class="num">8</span><div class="ev k-fecha" title="Feriado"><i></i>Feriado</div></div>
+<div class="cell"><span class="num">9</span><div class="ev k-cumple" title="Ana P."><i></i>Ana P.</div></div>
+<div class="cell"><span class="num">10</span></div>
+<div class="cell"><span class="num">11</span></div>
+<div class="cell"><span class="num">12</span><div class="ev k-cumple" title="Sofía R."><i></i>Sofía R.</div></div>
+<div class="cell"><span class="num">13</span></div>
+<div class="cell"><span class="num">14</span></div>
+<div class="cell"><span class="num">15</span></div>
+<div class="cell"><span class="num">16</span></div>
+<div class="cell"><span class="num">17</span><div class="ev k-cumple" title="Tomás B."><i></i>Tomás B.</div></div>
+<div class="cell"><span class="num">18</span><div class="ev k-camp" title="Promo fin de año"><i></i>Promo fin de año</div></div>
+<div class="cell"><span class="num">19</span><div class="ev k-evento" title="Fiesta de fin de año"><i></i>Fiesta de fin de año</div><div class="ev k-cumple" title="4 cumpleaños"><i></i>4 cumpleaños</div></div>
+<div class="cell"><span class="num">20</span></div>
+<div class="cell"><span class="num">21</span></div>
+<div class="cell"><span class="num">22</span></div>
+<div class="cell"><span class="num">23</span><div class="ev k-cumple" title="Julieta M."><i></i>Julieta M.</div></div>
+<div class="cell"><span class="num">24</span><div class="ev k-fecha" title="Nochebuena"><i></i>Nochebuena</div></div>
+<div class="cell"><span class="num">25</span><div class="ev k-fecha" title="Navidad"><i></i>Navidad</div></div>
+<div class="cell"><span class="num">26</span></div>
+<div class="cell"><span class="num">27</span></div>
+<div class="cell"><span class="num">28</span><div class="ev k-cumple" title="Marcos D."><i></i>Marcos D.</div></div>
+<div class="cell"><span class="num">29</span></div>
+<div class="cell"><span class="num">30</span><div class="ev k-cumple" title="2 cumpleaños"><i></i>2 cumpleaños</div></div>
+<div class="cell"><span class="num">31</span><div class="ev k-fecha" title="Fin de año"><i></i>Fin de año</div></div>
+<div class="cell out"><span class="num">1</span></div>
+<div class="cell out"><span class="num">2</span></div>
+<div class="cell out"><span class="num">3</span></div>
+</div>
+</div>
+</section>
+
+<section class="agenda" aria-label="Agenda del mes"><div class="ag hoy"><div class="agd">Mié 2<br><span style="font:500 11px Inter,sans-serif;color:#B8322A">HOY</span></div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>3 cumpleaños</div></div></div><div class="ag"><div class="agd">Jue 3</div><div class="age"><div class="ev k-prof" style="white-space:normal"><i></i>Día del Médico · 11</div></div></div><div class="ag"><div class="agd">Vie 4</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Lucas F.</div><div class="ev k-camp" style="white-space:normal"><i></i>Clientes en riesgo</div></div></div><div class="ag"><div class="agd">Sáb 5</div><div class="age"><div class="ev k-evento" style="white-space:normal"><i></i>Noche de jazz · 24</div></div></div><div class="ag"><div class="agd">Dom 6</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>2 cumpleaños</div></div></div><div class="ag"><div class="agd">Mar 8</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Feriado</div></div></div><div class="ag"><div class="agd">Mié 9</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Ana P.</div></div></div><div class="ag"><div class="agd">Sáb 12</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Sofía R.</div></div></div><div class="ag"><div class="agd">Jue 17</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Tomás B.</div></div></div><div class="ag"><div class="agd">Vie 18</div><div class="age"><div class="ev k-camp" style="white-space:normal"><i></i>Promo fin de año</div></div></div><div class="ag"><div class="agd">Sáb 19</div><div class="age"><div class="ev k-evento" style="white-space:normal"><i></i>Fiesta de fin de año</div><div class="ev k-cumple" style="white-space:normal"><i></i>4 cumpleaños</div></div></div><div class="ag"><div class="agd">Mié 23</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Julieta M.</div></div></div><div class="ag"><div class="agd">Jue 24</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Nochebuena</div></div></div><div class="ag"><div class="agd">Vie 25</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Navidad</div></div></div><div class="ag"><div class="agd">Lun 28</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>Marcos D.</div></div></div><div class="ag"><div class="agd">Mié 30</div><div class="age"><div class="ev k-cumple" style="white-space:normal"><i></i>2 cumpleaños</div></div></div><div class="ag"><div class="agd">Jue 31</div><div class="age"><div class="ev k-fecha" style="white-space:normal"><i></i>Fin de año</div></div></div></section>
+<aside aria-label="Detalle del día" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #E3D8C4; border-radius: 12px; padding: 20px 22px">
+<div style="font-size: 13px; color: #6E6257">Hoy</div>
+<h2 style="margin: 2px 0 14px; font: 600 20px Oswald, sans-serif">Miércoles 2 de diciembre</h2>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6257; margin-bottom: 4px">Cumpleaños · 3</div>
+<div style="padding: 10px 0; border-bottom: 1px solid #EFE6D6; display: flex; flex-direction: column; gap: 8px">
+<div><div style="font-weight: 600; font-size: 14px">Martina García · 29</div><div style="font-size: 13px; color: #6E6257">Habitual · 14 visitas</div></div>
+<button class="btn done" type="button">Saludada por Luca</button>
+</div>
+<div style="padding: 10px 0; border-bottom: 1px solid #EFE6D6; display: flex; flex-direction: column; gap: 8px">
+<div><div style="font-weight: 600; font-size: 14px">Diego Luna · 34</div><div style="font-size: 13px; color: #6E6257">Nuevo · 1 visita</div></div>
+<button class="btn wa" type="button">Saludar por WhatsApp</button>
+</div>
+<div style="padding: 10px 0; display: flex; flex-direction: column; gap: 8px">
+<div><div style="font-weight: 600; font-size: 14px">Carla Méndez · 41</div><div style="font-size: 13px; color: #B42318">En riesgo · 38 días sin venir</div></div>
+<button class="btn wa" type="button">Invitarla a festejar</button>
+</div>
+</section>
+<section style="background: #FBEFD3; border: 1px solid #EED7A0; border-radius: 12px; padding: 20px 22px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #B8322A">Mañana · Día del Médico</div>
+<p style="margin: 8px 0 14px; font-size: 14px; line-height: 1.5">11 clientes son médicos. 4 vinieron este mes.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="btn dark" type="button">Preparar mensaje</button><button class="btn" type="button">Ver los 11</button></div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

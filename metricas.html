@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métricas · Panel Harrison Club</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Yellowtail&amp;display=swap">
+<style>
+body{margin:0;background:#F4EDE1}
+a{color:#B8322A}a:hover{color:#8E241E}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:#D9CDB6;text-decoration:none;font-size:14px;font-weight:500}
+.nav a:hover{background:#2E2621;color:#FFFFFF}
+.nav a.on{background:#B8322A;color:#FFFFFF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #D8CCB6;background:#FFFFFF;color:#221C18;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.wa{background:#0F6B4F;border-color:#0F6B4F;color:#FFFFFF}
+.btn.dark{background:#221C18;border-color:#221C18;color:#FFFFFF}
+.btn.red{background:#B8322A;border-color:#B8322A;color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E3D8C4;border-radius:12px;padding:20px 22px;box-sizing:border-box;min-width:0}
+.h2{margin:0;font:600 18px Oswald,sans-serif}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6E6257}
+.q{font-size:13px;color:#6E6257}
+.mod{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:#7A4E00;background:#FBEFD3;border:1px solid #EED7A0;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-act{background:#E7F2EC;color:#0F6B4F}.p-hab{background:#EFE6D6;color:#5A4E43}.p-risk{background:#FBE7E5;color:#A3261F}.p-new{background:#E6EEF6;color:#1F4F7A}.p-vip{background:#221C18;color:#EFE4CF}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-size:12px;color:#6E6257;font-weight:600;padding:10px 12px;border-bottom:1px solid #E3D8C4;background:#FBF7F0}.tbl td{padding:10px 12px;border-bottom:1px solid #EFE6D6;vertical-align:middle}
+.in{min-height:44px;border:1px solid #D8CCB6;border-radius:8px;padding:0 12px;font:14px Inter,sans-serif;background:#FFFFFF;color:#221C18;box-sizing:border-box}
+.tab{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D8CCB6;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#221C18;cursor:pointer}.tab.on{background:#221C18;border-color:#221C18;color:#FFFFFF}
+.mtog{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.mbtn{display:none}
+@media (max-width:760px){.side{flex-basis:100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px!important;gap:8px!important;position:sticky;top:0;z-index:5;min-width:0;max-width:100%;box-sizing:border-box}.side .sub{display:none}.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3E342D;color:#EFE4CF;font:600 14px Inter,sans-serif;cursor:pointer}.side .nav{display:none!important;flex-basis:100%;padding:4px 0 6px}.mtog:checked~.nav{display:flex!important}.mtog:focus-visible+.mbtn{outline:2px solid #EFE4CF}.mainc{padding:20px 16px 80px!important;gap:16px!important}.mainc h1{font-size:26px!important}.card{padding:16px!important}}
+</style>
+
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:10;background:#221C18;color:#EFE4CF;font:600 13px Inter,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">Todas las pantallas</a>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Inter, sans-serif; color: #221C18">
+<aside class="side" style="flex: 1 1 220px; box-sizing: border-box; padding: 24px 16px; background: #1F1A16; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 8px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #2A221D; border: 2px solid #B8322A; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
+<span style="font: 400 10px Yellowtail, cursive; color: #EFE4CF">Un tal</span>
+<span style="font: 400 15px Yellowtail, cursive; color: #EFE4CF">Harrison</span>
+<span style="font-size: 8px; color: #D9443A">&#9733;</span>
+</div>
+<div>
+<div style="font: 400 22px Yellowtail, cursive; color: #EFE4CF">Un tal Harrison</div>
+<div class="sub" style="font-size: 12px; color: #B3A491; letter-spacing: 0.04em">BODEGÓN · PANEL DE DUEÑOS</div>
+</div>
+</div>
+<input type="checkbox" id="mtog" class="mtog" aria-label="Abrir el menú de secciones"><label for="mtog" class="mbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</label>
+<nav class="nav" aria-label="Secciones" style="display: flex; flex-direction: column; gap: 2px">
+<a href="panel.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+<a href="calendario.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendario</a>
+<a href="clientes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"></path></svg>Clientes</a>
+<a href="campanas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l16-7v16L3 13zM7 13v6h4v-5"></path></svg>Campañas</a>
+<a href="carta.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"></path></svg>Carta y beneficios</a>
+<a class="on" href="metricas.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Métricas</a>
+<a href="ajustes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Ajustes</a>
+</nav>
+</aside>
+<main class="mainc" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 20px; max-width: 1220px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<div class="q">Cómo le va al bar</div>
+<h1 style="margin: 4px 0 0; font: 600 32px Oswald, sans-serif">Métricas</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #B8322A; background: #FBEFD3; border-radius: 999px; padding: 6px 12px">Datos de ejemplo</span>
+<button class="btn" type="button">Descargar informe</button>
+</div>
+</header>
+<div role="group" aria-label="Período" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="tab" type="button">7 días</button><button class="tab on" type="button">30 días</button><button class="tab" type="button">90 días</button><button class="tab" type="button">Personalizado</button>
+</div>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div class="card"><div class="q">Frecuencia media</div><div style="font: 600 30px Oswald, sans-serif; margin-top: 4px">cada 18 días</div><div class="q" style="margin-top: 2px">Clientes con 2+ visitas</div></div>
+<div class="card"><div class="q">Vuelven al mes</div><div style="font: 600 30px Oswald, sans-serif; margin-top: 4px">42 %</div><div class="q" style="margin-top: 2px">De los nuevos de octubre</div></div>
+<div class="card"><div class="q">Nuevos este mes</div><div style="font: 600 30px Oswald, sans-serif; margin-top: 4px">178</div><div class="q" style="margin-top: 2px">14 % de las visitas</div></div>
+<div class="card"><div class="q">Visitas confirmadas</div><div style="font: 600 30px Oswald, sans-serif; margin-top: 4px">1.604</div><div class="q" style="margin-top: 2px">Últimos 30 días</div></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section class="card" style="flex: 3 1 440px">
+<h2 class="h2">Visitas por semana</h2>
+<p class="q" style="margin: 4px 0 12px">Crecen 38 % en 8 semanas, empujadas por los que vuelven.</p>
+<div style="display: flex; gap: 16px; margin-bottom: 12px; font-size: 13px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #B8322A"></span>Vuelven</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #C98A12"></span>Primera visita</span></div>
+<div role="img" aria-label="Visitas por semana, de 298 a 412" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; align-items: end; height: 210px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">298</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 15px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 101px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">12 oct</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">325</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 16px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 110px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">19 oct</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">305</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 14px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 105px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">26 oct</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">348</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 18px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 117px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">2 nov</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">374</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 20px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 125px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">9 nov</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">354</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 17px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 120px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">16 nov</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">404</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 19px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 138px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">23 nov</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="q" style="font-size: 12px">412</span><div style="width: 100%; max-width: 44px; display: flex; flex-direction: column"><div style="height: 17px; background: #C98A12; border-radius: 6px 6px 0 0"></div><div style="height: 143px; background: #B8322A"></div></div><span class="q" style="font-size: 12px">30 nov</span></div>
+</div>
+</section>
+<section class="card" style="flex: 2 1 320px">
+<h2 class="h2">Cuándo viene la gente</h2>
+<p class="q" style="margin: 4px 0 12px">Viernes y sábado de 21 a 23 h concentran las visitas.</p>
+<div role="img" aria-label="Mapa de calor de visitas por día y hora" style="display: grid; grid-template-columns: 40px repeat(6, minmax(0, 1fr)); gap: 4px">
+<div></div><div class="q" style="font-size: 12px; text-align: center">19 h</div><div class="q" style="font-size: 12px; text-align: center">20 h</div><div class="q" style="font-size: 12px; text-align: center">21 h</div><div class="q" style="font-size: 12px; text-align: center">22 h</div><div class="q" style="font-size: 12px; text-align: center">23 h</div><div class="q" style="font-size: 12px; text-align: center">00 h</div><div class="q" style="font-size: 12px; display: flex; align-items: center">Mar</div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div><div class="q" style="font-size: 12px; display: flex; align-items: center">Mié</div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div><div class="q" style="font-size: 12px; display: flex; align-items: center">Jue</div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div><div class="q" style="font-size: 12px; display: flex; align-items: center">Vie</div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div style="height: 30px; border-radius: 4px; background: #C95A48"></div><div style="height: 30px; border-radius: 4px; background: #9E2A23"></div><div style="height: 30px; border-radius: 4px; background: #C95A48"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div class="q" style="font-size: 12px; display: flex; align-items: center">Sáb</div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #C95A48"></div><div style="height: 30px; border-radius: 4px; background: #9E2A23"></div><div style="height: 30px; border-radius: 4px; background: #9E2A23"></div><div style="height: 30px; border-radius: 4px; background: #9E2A23"></div><div style="height: 30px; border-radius: 4px; background: #C95A48"></div><div class="q" style="font-size: 12px; display: flex; align-items: center">Dom</div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div style="height: 30px; border-radius: 4px; background: #DE9585"></div><div style="height: 30px; border-radius: 4px; background: #EFC9BE"></div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div><div style="height: 30px; border-radius: 4px; background: #F7EDE6"></div>
+</div>
+<div class="q" style="display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px">Menos<span style="width: 14px; height: 10px; background: #F7EDE6"></span><span style="width: 14px; height: 10px; background: #EFC9BE"></span><span style="width: 14px; height: 10px; background: #DE9585"></span><span style="width: 14px; height: 10px; background: #C95A48"></span><span style="width: 14px; height: 10px; background: #9E2A23"></span>Más</div>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section class="card" style="flex: 3 1 440px; padding: 0; overflow: hidden">
+<div style="padding: 18px 22px 8px"><h2 class="h2">¿Cuántos nuevos vuelven?</h2><p class="q" style="margin: 4px 0 0">Por mes de la primera visita: qué parte volvió en cada mes siguiente.</p></div>
+<div style="overflow-x: auto"><table class="tbl" style="min-width: 480px"><thead><tr><th>Primera visita</th><th>Nuevos</th><th>Mes 1</th><th>Mes 2</th><th>Mes 3</th></tr></thead><tbody>
+<tr><td style="font-weight: 600">Agosto</td><td>120</td><td style="background: #DE9585; font-weight: 600; text-align: center">48 %</td><td style="background: #EFC9BE; font-weight: 600; text-align: center">35 %</td><td style="background: #F7EDE6; font-weight: 600; text-align: center">29 %</td></tr>
+<tr><td style="font-weight: 600">Septiembre</td><td>141</td><td style="background: #DE9585; font-weight: 600; text-align: center">44 %</td><td style="background: #EFC9BE; font-weight: 600; text-align: center">33 %</td><td style="background: #F7EDE6; font-weight: 600; text-align: center">27 %</td></tr>
+<tr><td style="font-weight: 600">Octubre</td><td>156</td><td style="background: #DE9585; font-weight: 600; text-align: center">42 %</td><td style="background: #EFC9BE; font-weight: 600; text-align: center">31 %</td><td style="background: #FBF7F0"></td></tr>
+<tr><td style="font-weight: 600">Noviembre</td><td>178</td><td style="background: #EFC9BE; font-weight: 600; text-align: center">39 %</td><td style="background: #FBF7F0"></td><td style="background: #FBF7F0"></td></tr>
+</tbody></table></div>
+</section>
+<section class="card" style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2">Profesiones más frecuentes</h2>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Estudiantes</span><span style="font-weight: 600">214</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 5px"><div style="width: 100%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Docentes</span><span style="font-weight: 600">96</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 5px"><div style="width: 45%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Contadores/as</span><span style="font-weight: 600">71</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 5px"><div style="width: 33%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Médicos/as</span><span style="font-weight: 600">64</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 5px"><div style="width: 30%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Abogados/as</span><span style="font-weight: 600">58</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 5px"><div style="width: 27%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Ingenieros/as</span><span style="font-weight: 600">52</span></div><div style="height: 8px; background: #EFE6D6; border-radius: 4px; margin-top: 5px"><div style="width: 24%; height: 8px; background: #B8322A; border-radius: 4px"></div></div></div>
+</section>
+</div>
+<section class="card" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 1 1 200px"><span class="mod">Fidelización</span><h2 class="h2" style="margin-top: 8px">Rondas y sellos · 30 días</h2></div>
+<div style="flex: 1 1 140px"><div style="font: 600 26px Oswald, sans-serif">1.312</div><div class="q">rondas escaneadas</div></div>
+<div style="flex: 1 1 140px"><div style="font: 600 26px Oswald, sans-serif">4.870</div><div class="q">sellos entregados</div></div>
+<div style="flex: 1 1 140px"><div style="font: 600 26px Oswald, sans-serif">27</div><div class="q">cócteles de regalo</div></div>
+<div style="flex: 2 1 260px; font-size: 14px">Modo de ronda: <strong>uno cada uno 71 %</strong> · todo para uno 18 % · libre 11 %</div>
+</section>
+</main>
+</div>
+</body>
+</html>
